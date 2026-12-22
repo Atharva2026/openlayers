@@ -39,7 +39,7 @@ function createEarthquakeStyle(feature) {
   // standards-violating <magnitude> tag in each Placemark.  We extract it
   // from the Placemark's name instead.
   const name = feature.get('name');
-  const magnitude = parseFloat(name.substr(2));
+  const magnitude = Number.parseFloat(name.substr(2));
   const radius = 5 + 20 * (magnitude - 5);
 
   return new Style({
