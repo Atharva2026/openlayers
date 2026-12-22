@@ -33,7 +33,7 @@ const map = new Map({
 const opacityInput = document.getElementById('opacity-input');
 const opacityOutput = document.getElementById('opacity-output');
 function update() {
-  const opacity = parseFloat(opacityInput.value);
+  const opacity = Number.parseFloat(opacityInput.value);
   osm.setOpacity(opacity);
   opacityOutput.innerText = opacity.toFixed(2);
 }
