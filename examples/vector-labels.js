@@ -96,13 +96,15 @@ const createTextStyle = function (feature, resolution, dom) {
   const baseline = dom.baseline.value;
   const size = dom.size.value;
   const height = dom.height.value;
-  const offsetX = parseInt(dom.offsetX.value, 10);
-  const offsetY = parseInt(dom.offsetY.value, 10);
+  const offsetX = Number.parseInt(dom.offsetX.value, 10);
+  const offsetY = Number.parseInt(dom.offsetY.value, 10);
   const weight = dom.weight.value;
   const placement = dom.placement ? dom.placement.value : undefined;
-  const maxAngle = dom.maxangle ? parseFloat(dom.maxangle.value) : undefined;
+  const maxAngle = dom.maxangle
+    ? Number.parseFloat(dom.maxangle.value)
+    : undefined;
   const overflow = dom.overflow ? dom.overflow.value == 'true' : undefined;
-  const rotation = parseFloat(dom.rotation.value);
+  const rotation = Number.parseFloat(dom.rotation.value);
   if (dom.font.value == "'Open Sans'" && !openSansAdded) {
     const openSans = document.createElement('link');
     openSans.href = 'https://fonts.googleapis.com/css?family=Open+Sans';
@@ -113,7 +115,7 @@ const createTextStyle = function (feature, resolution, dom) {
   const font = weight + ' ' + size + '/' + height + ' ' + dom.font.value;
   const fillColor = dom.color.value;
   const outlineColor = dom.outline.value;
-  const outlineWidth = parseInt(dom.outlineWidth.value, 10);
+  const outlineWidth = Number.parseInt(dom.outlineWidth.value, 10);
 
   return new Text({
     textAlign: align == '' ? undefined : align,
