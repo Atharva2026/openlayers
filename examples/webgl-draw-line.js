@@ -127,7 +127,7 @@ const inputListener = (event) => {
   if (event.target.type === 'radio') {
     styleVariables[variableName] = event.target.value;
   } else {
-    styleVariables[variableName] = parseFloat(event.target.value);
+    styleVariables[variableName] = Number.parseFloat(event.target.value);
   }
   vector.updateStyleVariables(styleVariables);
   const valueSpan = document.getElementById(`value-${variableName}`);
