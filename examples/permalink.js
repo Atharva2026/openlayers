@@ -13,9 +13,9 @@ if (window.location.hash !== '') {
   const hash = window.location.hash.replace('#map=', '');
   const parts = hash.split('/');
   if (parts.length === 4) {
-    zoom = parseFloat(parts[0]);
-    center = [parseFloat(parts[1]), parseFloat(parts[2])];
-    rotation = parseFloat(parts[3]);
+    zoom = Number.parseFloat(parts[0]);
+    center = [Number.parseFloat(parts[1]), Number.parseFloat(parts[2])];
+    rotation = Number.parseFloat(parts[3]);
   }
 }
 
