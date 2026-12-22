@@ -99,7 +99,7 @@ controlIds.forEach(function (id) {
   const control = document.getElementById(id);
   const output = document.getElementById(id + 'Out');
   function setOutput() {
-    const value = parseFloat(control.value);
+    const value = Number.parseFloat(control.value);
     if (control.type === 'checkbox') {
       output.innerText = String(control.checked);
     } else if (id === 'textAlign') {
@@ -123,54 +123,62 @@ controlIds.forEach(function (id) {
 function updateStyle() {
   iconStyle
     .getImage()
-    .setRotation(parseFloat(controls['rotation'].value) * Math.PI);
+    .setRotation(Number.parseFloat(controls['rotation'].value) * Math.PI);
 
   iconStyle.getImage().setRotateWithView(controls['rotateWithView'].checked);
 
   iconStyle
     .getImage()
     .setScale([
-      parseFloat(controls['scaleX'].value),
-      parseFloat(controls['scaleY'].value),
+      Number.parseFloat(controls['scaleX'].value),
+      Number.parseFloat(controls['scaleY'].value),
     ]);
 
   iconStyle
     .getImage()
     .setAnchor([
-      parseFloat(controls['anchorX'].value),
-      parseFloat(controls['anchorY'].value),
+      Number.parseFloat(controls['anchorX'].value),
+      Number.parseFloat(controls['anchorY'].value),
     ]);
 
   iconStyle
     .getImage()
     .setDisplacement([
-      parseFloat(controls['displacementX'].value),
-      parseFloat(controls['displacementY'].value),
+      Number.parseFloat(controls['displacementX'].value),
+      Number.parseFloat(controls['displacementY'].value),
     ]);
 
   iconStyle
     .getText()
-    .setRotation(parseFloat(controls['textRotation'].value) * Math.PI);
+    .setRotation(Number.parseFloat(controls['textRotation'].value) * Math.PI);
 
   iconStyle.getText().setRotateWithView(controls['textRotateWithView'].checked);
 
   iconStyle
     .getText()
     .setScale([
-      parseFloat(controls['textScaleX'].value),
-      parseFloat(controls['textScaleY'].value),
+      Number.parseFloat(controls['textScaleX'].value),
+      Number.parseFloat(controls['textScaleY'].value),
     ]);
 
   iconStyle
     .getText()
-    .setTextAlign(textAlignments[parseFloat(controls['textAlign'].value)]);
+    .setTextAlign(
+      textAlignments[Number.parseFloat(controls['textAlign'].value)],
+    );
 
   iconStyle
     .getText()
-    .setTextBaseline(textBaselines[parseFloat(controls['textBaseline'].value)]);
+    .setTextBaseline(
+      textBaselines[Number.parseFloat(controls['textBaseline'].value)],
+    );
 
-  iconStyle.getText().setOffsetX(parseFloat(controls['textOffsetX'].value));
-  iconStyle.getText().setOffsetY(parseFloat(controls['textOffsetY'].value));
+  iconStyle
+    .getText()
+    .setOffsetX(Number.parseFloat(controls['textOffsetX'].value));
+  iconStyle
+    .getText()
+    .setOffsetY(Number.parseFloat(controls['textOffsetY'].value));
 
   iconFeature.changed();
 }
