@@ -85,9 +85,10 @@ geolocation.on('change:position', function () {
   positionFeature.setGeometry(coordinates ? new Point(coordinates) : null);
 });
 
-new VectorLayer({
-  map: map,
-  source: new VectorSource({
-    features: [accuracyFeature, positionFeature],
+map.addLayer(
+  new VectorLayer({
+    source: new VectorSource({
+      features: [accuracyFeature, positionFeature],
+    }),
   }),
-});
+);
