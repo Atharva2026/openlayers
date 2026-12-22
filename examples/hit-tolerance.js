@@ -72,7 +72,7 @@ const selectHitToleranceElement = document.getElementById('hitTolerance');
 const circleCanvas = document.getElementById('circle');
 
 const changeHitTolerance = function () {
-  hitTolerance = parseInt(selectHitToleranceElement.value, 10);
+  hitTolerance = Number.parseInt(selectHitToleranceElement.value, 10);
 
   const size = 2 * hitTolerance + 2;
   circleCanvas.width = size;
