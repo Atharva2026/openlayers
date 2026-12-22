@@ -135,7 +135,7 @@ async function dimensionEntries(source, name, size, attributes) {
   const entries = values.map((value, index) => {
     const ms = value === null ? null : cfTimeToMs(value, units);
     const date = ms === null ? null : new Date(ms);
-    const valid = date && !isNaN(date.getTime());
+    const valid = date && !Number.isNaN(date.getTime());
     return {
       index,
       label: valid
@@ -163,7 +163,7 @@ async function buildDimensionSelectors(source, dimensions) {
     group.className = 'input-group';
     const label = document.createElement('label');
     label.className = 'input-group-text';
-    label.textContent = isNaN(Number(name)) ? name : `dim ${name}`;
+    label.textContent = Number.isNaN(Number(name)) ? name : `dim ${name}`;
     const select = document.createElement('select');
     select.className = 'form-select';
     select.dataset.dim = name;
