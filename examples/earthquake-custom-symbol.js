@@ -83,7 +83,7 @@ const vector = new VectorLayer({
 // standards-violating <magnitude> tag in each Placemark.  We extract it from
 // the Placemark's name instead.
 function parseMagnitudeFromName(name) {
-  return parseFloat(name.substr(2));
+  return Number.parseFloat(name.substr(2));
 }
 vector.getSource().on('featuresloadend', function (evt) {
   evt.features.forEach((f) => {
