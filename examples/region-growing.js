@@ -9,7 +9,7 @@ import RasterSource from '../src/ol/source/Raster.js';
 function growRegion(inputs, data) {
   const image = inputs[0];
   let seed = data.pixel;
-  const delta = parseInt(data.delta);
+  const delta = Number.parseInt(data.delta);
   if (!seed) {
     return image;
   }
