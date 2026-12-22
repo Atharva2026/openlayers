@@ -67,7 +67,7 @@ const control = document.getElementById('level');
 const output = document.getElementById('output');
 control.addEventListener('input', function () {
   output.innerText = control.value;
-  layer.updateStyleVariables({level: parseFloat(control.value)});
+  layer.updateStyleVariables({level: Number.parseFloat(control.value)});
 });
 output.innerText = control.value;
 
