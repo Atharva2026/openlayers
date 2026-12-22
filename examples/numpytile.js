@@ -86,16 +86,16 @@ const outputMax = document.getElementById('output-max');
 
 inputMin.addEventListener('input', (evt) => {
   numpyLayer.updateStyleVariables({
-    'bMin': parseFloat(evt.target.value),
-    'bMax': parseFloat(inputMax.value),
+    'bMin': Number.parseFloat(evt.target.value),
+    'bMax': Number.parseFloat(inputMax.value),
   });
   outputMin.innerText = evt.target.value;
 });
 
 inputMax.addEventListener('input', (evt) => {
   numpyLayer.updateStyleVariables({
-    'bMin': parseFloat(inputMin.value),
-    'bMax': parseFloat(evt.target.value),
+    'bMin': Number.parseFloat(inputMin.value),
+    'bMax': Number.parseFloat(evt.target.value),
   });
   outputMax.innerText = evt.target.value;
 });
