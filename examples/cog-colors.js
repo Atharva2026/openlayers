@@ -32,8 +32,8 @@ function getVariables() {
   const maxColor = maxColorInput.value;
   const scale = chromaScale([minColor, maxColor]).mode('lab');
 
-  const minValue = parseFloat(minValueInput.value);
-  const maxValue = parseFloat(maxValueInput.value);
+  const minValue = Number.parseFloat(minValueInput.value);
+  const maxValue = Number.parseFloat(maxValueInput.value);
   const delta = (maxValue - minValue) / segments;
 
   for (let i = 0; i <= segments; ++i) {
@@ -90,8 +90,8 @@ const layer = new TileLayer({
 
 function update() {
   layer.updateStyleVariables(getVariables());
-  minValueOutput.innerText = parseFloat(minValueInput.value).toFixed(1);
-  maxValueOutput.innerText = parseFloat(maxValueInput.value).toFixed(1);
+  minValueOutput.innerText = Number.parseFloat(minValueInput.value).toFixed(1);
+  maxValueOutput.innerText = Number.parseFloat(maxValueInput.value).toFixed(1);
 }
 
 minColorInput.addEventListener('input', update);
