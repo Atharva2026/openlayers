@@ -63,8 +63,8 @@ function updateStatusText() {
 
 const pointsLayer = new WebGLVectorLayer({
   variables: {
-    minYear: parseInt(minYearInput.value),
-    maxYear: parseInt(maxYearInput.value),
+    minYear: Number.parseInt(minYearInput.value),
+    maxYear: Number.parseInt(maxYearInput.value),
   },
   style: [
     {
@@ -82,11 +82,15 @@ const pointsLayer = new WebGLVectorLayer({
 });
 
 minYearInput.addEventListener('input', function () {
-  pointsLayer.updateStyleVariables({minYear: parseInt(minYearInput.value)});
+  pointsLayer.updateStyleVariables({
+    minYear: Number.parseInt(minYearInput.value),
+  });
   updateStatusText();
 });
 maxYearInput.addEventListener('input', function () {
-  pointsLayer.updateStyleVariables({maxYear: parseInt(maxYearInput.value)});
+  pointsLayer.updateStyleVariables({
+    maxYear: Number.parseInt(maxYearInput.value),
+  });
   updateStatusText();
 });
 updateStatusText();
@@ -105,16 +109,19 @@ client.onload = function () {
     const line = csv.substr(prevIndex, curIndex - prevIndex).split(',');
     prevIndex = curIndex + 1;
 
-    const coords = fromLonLat([parseFloat(line[4]), parseFloat(line[3])]);
-    if (isNaN(coords[0]) || isNaN(coords[1])) {
+    const coords = fromLonLat([
+      Number.parseFloat(line[4]),
+      Number.parseFloat(line[3]),
+    ]);
+    if (Number.isNaN(coords[0]) || Number.isNaN(coords[1])) {
       // guard against bad data
       continue;
     }
 
     features.push(
       new Feature({
-        mass: parseFloat(line[1]) || 0,
-        year: parseInt(line[2]) || 0,
+        mass: Number.parseFloat(line[1]) || 0,
+        year: Number.parseInt(line[2]) || 0,
         geometry: new Point(coords),
       }),
     );
