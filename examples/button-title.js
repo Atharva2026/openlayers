@@ -20,7 +20,7 @@ const map = new Map({
 document
   .querySelectorAll('.ol-zoom-in, .ol-zoom-out, .ol-rotate-reset')
   .forEach(function (el) {
-    new bootstrap.Tooltip(el, {
+    bootstrap.Tooltip.getOrCreateInstance(el, {
       container: '#map',
     });
   });
