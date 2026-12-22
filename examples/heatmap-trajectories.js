@@ -19,8 +19,8 @@ const heatmap = new HeatmapLayer({
   blur: ['/', ['var', 'blur'], 2],
   radius: ['/', ['var', 'radius'], 2],
   variables: {
-    blur: parseInt(blur.value, 10),
-    radius: parseInt(radius.value, 10),
+    blur: Number.parseInt(blur.value, 10),
+    radius: Number.parseInt(radius.value, 10),
     shipType: 'All',
   },
   filter: [
@@ -47,11 +47,11 @@ const map = new Map({
 });
 
 blur.addEventListener('input', function () {
-  heatmap.updateStyleVariables({blur: parseInt(blur.value, 10)});
+  heatmap.updateStyleVariables({blur: Number.parseInt(blur.value, 10)});
 });
 
 radius.addEventListener('input', function () {
-  heatmap.updateStyleVariables({radius: parseInt(radius.value, 10)});
+  heatmap.updateStyleVariables({radius: Number.parseInt(radius.value, 10)});
 });
 
 const shipTypeSelect = document.getElementById('shiptype-filter');
