@@ -21,11 +21,11 @@ function getVariables() {
   const variables = {};
   for (const channel of channels) {
     const selector = document.getElementById(channel);
-    variables[channel] = parseFloat(selector.value);
+    variables[channel] = Number.parseFloat(selector.value);
 
     const inputId = `${channel}Max`;
     const input = document.getElementById(inputId);
-    variables[inputId] = parseFloat(input.value);
+    variables[inputId] = Number.parseFloat(input.value);
   }
   return variables;
 }
