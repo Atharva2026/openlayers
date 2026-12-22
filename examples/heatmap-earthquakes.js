@@ -34,7 +34,7 @@ const raster = new TileLayer({
   }),
 });
 
-new Map({
+const map = new Map({
   layers: [raster, vector],
   target: 'map',
   view: new View({
@@ -42,6 +42,8 @@ new Map({
     zoom: 2,
   }),
 });
+
+map.getView().setCenter([0, 0]);
 
 blur.addEventListener('input', function () {
   vector.setBlur(parseInt(blur.value, 10));
