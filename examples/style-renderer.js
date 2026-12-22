@@ -64,7 +64,7 @@ vectorLayer.getSource().on('addfeature', function (event) {
     'https://flagcdn.com/w320/' + feature.get('iso_a2').toLowerCase() + '.png';
 });
 
-new Map({
+const map = new Map({
   layers: [vectorLayer],
   target: 'map',
   view: new View({
