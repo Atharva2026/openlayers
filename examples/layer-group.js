@@ -54,7 +54,7 @@ function bindInputs(layerid, layer) {
 
   const opacityInput = document.querySelector(layerid + ' input.opacity');
   opacityInput.addEventListener('input', function () {
-    layer.setOpacity(parseFloat(this.value));
+    layer.setOpacity(Number.parseFloat(this.value));
   });
   opacityInput.value = String(layer.getOpacity());
 }
