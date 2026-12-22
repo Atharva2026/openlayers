@@ -88,7 +88,7 @@ function exportGeoTIFF(canvas, size, extent, resolution, projection) {
     ModelPixelScale: [resolution, resolution, 0],
     ModelTiepoint: [0, 0, 0, extent[0], extent[3], 0],
     GTRasterTypeGeoKey: 1,
-    ProjectedCSTypeGeoKey: parseInt(epsgCode),
+    ProjectedCSTypeGeoKey: Number.parseInt(epsgCode),
   });
 
   const blob = new Blob([tiff], {type: 'image/tiff'});
