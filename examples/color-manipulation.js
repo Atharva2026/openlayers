@@ -68,8 +68,8 @@ function hcl2rgb(pixel) {
   const b = Math.sin(h) * c;
 
   let y = (l + 16) / 116;
-  let x = isNaN(a) ? y : y + a / 500;
-  let z = isNaN(b) ? y : y - b / 200;
+  let x = Number.isNaN(a) ? y : y + a / 500;
+  let z = Number.isNaN(b) ? y : y - b / 200;
 
   y = Yn * lab2xyz(y);
   x = Xn * lab2xyz(x);
