@@ -124,14 +124,14 @@ client.addEventListener('load', function () {
     const line = csv.substring(prevIndex, curIndex).split(',');
     prevIndex = curIndex + 1;
 
-    const coords = [parseFloat(line[5]), parseFloat(line[4])];
+    const coords = [Number.parseFloat(line[5]), Number.parseFloat(line[4])];
     const shape = line[2];
     shapeTypes[shape] = (shapeTypes[shape] || 0) + 1;
 
     features.push(
       new Feature({
         datetime: line[0],
-        year: parseInt(/[0-9]{4}/.exec(line[0])[0], 10), // extract the year as int
+        year: Number.parseInt(/[0-9]{4}/.exec(line[0])[0], 10), // extract the year as int
         shape: shape,
         duration: line[3],
         geometry: new Point(fromLonLat(coords)),
