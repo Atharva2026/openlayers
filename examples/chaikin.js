@@ -50,6 +50,9 @@ draw.on('drawend', function (event) {
   const feat = event.feature;
   const geometry = feat.getGeometry();
   const coords = geometry.getCoordinates();
-  const smoothened = makeSmooth(coords, parseInt(numIterations.value, 10) || 5);
+  const smoothened = makeSmooth(
+    coords,
+    Number.parseInt(numIterations.value, 10) || 5,
+  );
   geometry.setCoordinates(smoothened);
 });
