@@ -12,7 +12,7 @@ const worker = new Worker(
 
 const tileQueue = [];
 
-new Map({
+const map = new Map({
   layers: [
     new TileLayer({
       source: new ImageTileSource({
