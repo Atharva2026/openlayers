@@ -30,8 +30,8 @@ const source = new VectorSource({
 });
 
 const clusterSource = new Cluster({
-  distance: parseInt(distanceInput.value, 10),
-  minDistance: parseInt(minDistanceInput.value, 10),
+  distance: Number.parseInt(distanceInput.value, 10),
+  minDistance: Number.parseInt(minDistanceInput.value, 10),
   source: source,
 });
 
@@ -79,11 +79,11 @@ const map = new Map({
 });
 
 distanceInput.addEventListener('input', function () {
-  clusterSource.setDistance(parseInt(distanceInput.value, 10));
+  clusterSource.setDistance(Number.parseInt(distanceInput.value, 10));
 });
 
 minDistanceInput.addEventListener('input', function () {
-  clusterSource.setMinDistance(parseInt(minDistanceInput.value, 10));
+  clusterSource.setMinDistance(Number.parseInt(minDistanceInput.value, 10));
 });
 
 map.on('click', (e) => {
