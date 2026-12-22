@@ -52,5 +52,7 @@ const thresholdSlider = document.getElementById('threshold');
 const thresholdValue = document.getElementById('threshold-value');
 thresholdSlider.addEventListener('input', function () {
   thresholdValue.textContent = thresholdSlider.value;
-  layer.updateStyleVariables({threshold: parseFloat(thresholdSlider.value)});
+  layer.updateStyleVariables({
+    threshold: Number.parseFloat(thresholdSlider.value),
+  });
 });
