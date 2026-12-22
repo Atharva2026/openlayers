@@ -27,9 +27,9 @@ class customMVT extends MVT {
   }
   readFeatures(source, options) {
     options.extent = createXYZ().getTileCoordExtent([
-      parseInt(tileCoordZ.value),
-      parseInt(tileCoordX.value),
-      parseInt(tileCoordY.value),
+      Number.parseInt(tileCoordZ.value),
+      Number.parseInt(tileCoordX.value),
+      Number.parseInt(tileCoordY.value),
     ]);
     return super.readFeatures(source, options);
   }
