@@ -46,7 +46,7 @@ for (variable in variables) {
   element.value = value.toString();
   document.getElementById(name + '-value').innerText = value.toFixed(2);
   element.addEventListener('input', function (event) {
-    const value = parseFloat(event.target.value);
+    const value = Number.parseFloat(event.target.value);
     document.getElementById(name + '-value').innerText = value.toFixed(2);
     layer.updateStyleVariables({[name]: value});
   });
