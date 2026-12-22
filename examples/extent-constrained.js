@@ -11,7 +11,7 @@ const view = new View({
   extent: [-572513.341856, 5211017.966314, 916327.095083, 6636950.728974],
 });
 
-new Map({
+const map = new Map({
   layers: [
     new TileLayer({
       source: new OSM(),
