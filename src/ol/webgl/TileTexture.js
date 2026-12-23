@@ -157,7 +157,7 @@ class TileTexture extends BaseTileRepresentation {
     /**
      * @type {number}
      */
-    this.bandCount = NaN;
+    this.bandCount = Number.NaN;
 
     const coords = new WebGLArrayBuffer(ARRAY_BUFFER, STATIC_DRAW);
     coords.fromArray([
