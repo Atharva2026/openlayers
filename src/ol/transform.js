@@ -290,7 +290,7 @@ export function toString(mat) {
  */
 export function fromString(cssTransform) {
   const values = cssTransform.substring(7, cssTransform.length - 1).split(',');
-  return values.map(parseFloat);
+  return values.map(Number.parseFloat);
 }
 
 /**
