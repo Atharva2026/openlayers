@@ -48,7 +48,7 @@ export function getInteriorPointOfArray(
   }
   // Find the longest segment of the horizontal line that has its center point
   // inside the linear ring.
-  let pointX = NaN;
+  let pointX = Number.NaN;
   let maxSegmentLength = -Infinity;
   intersections.sort(ascending);
   x1 = intersections[0];
@@ -64,7 +64,7 @@ export function getInteriorPointOfArray(
     }
     x1 = x2;
   }
-  if (isNaN(pointX)) {
+  if (Number.isNaN(Number(pointX))) {
     // There is no horizontal line that has its center point inside the linear
     // ring.  Use the center of the linear ring's extent.
     pointX = flatCenters[flatCentersOffset];
