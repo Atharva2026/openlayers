@@ -212,7 +212,7 @@ export function zoneFromCode(code) {
   for (const re of epsgRegExes) {
     const match = code.match(re);
     if (match) {
-      epsgId = parseInt(match[1]);
+      epsgId = Number.parseInt(match[1]);
       break;
     }
   }
