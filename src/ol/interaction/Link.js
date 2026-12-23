@@ -20,7 +20,7 @@ function to5(number) {
  * @return {number} A number representing the string.
  */
 function readNumber(string) {
-  return parseFloat(string);
+  return Number.parseFloat(string);
 }
 
 /**
@@ -37,7 +37,7 @@ function writeNumber(number) {
  * @return {boolean} The numbers are different.
  */
 function differentNumber(a, b) {
-  if (isNaN(a)) {
+  if (Number.isNaN(Number(a))) {
     return false;
   }
   return a !== readNumber(writeNumber(b));
@@ -320,7 +320,7 @@ class Link extends Interaction {
     if (
       'z' in this.params_ &&
       zoomParam !== null &&
-      differentNumber(readNumber(zoomParam), view.getZoom() ?? NaN)
+      differentNumber(readNumber(zoomParam), view.getZoom() ?? Number.NaN)
     ) {
       updateView = true;
       viewProperties.zoom = readNumber(zoomParam);
@@ -330,7 +330,10 @@ class Link extends Interaction {
     if (
       'r' in this.params_ &&
       rotationParam !== null &&
-      differentNumber(readNumber(rotationParam), view.getRotation() ?? NaN)
+      differentNumber(
+        readNumber(rotationParam),
+        view.getRotation() ?? Number.NaN,
+      )
     ) {
       updateView = true;
       viewProperties.rotation = readNumber(rotationParam);
@@ -339,8 +342,8 @@ class Link extends Interaction {
     const xParam = this.get_(params, 'x');
     const yParam = this.get_(params, 'y');
     const center = [
-      xParam !== null ? readNumber(xParam) : NaN,
-      yParam !== null ? readNumber(yParam) : NaN,
+      xParam !== null ? readNumber(xParam) : Number.NaN,
+      yParam !== null ? readNumber(yParam) : Number.NaN,
     ];
     const viewCenter = view.getCenter();
     if (
@@ -379,8 +382,8 @@ class Link extends Interaction {
       layersParam.length === layers.length
     ) {
       for (let i = 0, ii = layers.length; i < ii; ++i) {
-        const value = parseInt(layersParam[i]);
-        if (!isNaN(value)) {
+        const value = Number.parseInt(layersParam[i]);
+        if (!Number.isNaN(Number(value))) {
           const visible = Boolean(value);
           const layer = layers[i];
           if (layer.getVisible() !== visible) {
