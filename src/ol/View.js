@@ -759,8 +759,8 @@ class View extends BaseObject {
     this.animations_.length = 0;
     this.cancelAnchor_ = anchor;
     this.nextCenter_ = null;
-    this.nextResolution_ = NaN;
-    this.nextRotation_ = NaN;
+    this.nextResolution_ = Number.NaN;
+    this.nextRotation_ = Number.NaN;
   }
 
   /**
@@ -869,8 +869,8 @@ class View extends BaseObject {
         this.animations_[i] = null;
         this.setHint(ViewHint.ANIMATING, -1);
         this.nextCenter_ = null;
-        this.nextResolution_ = NaN;
-        this.nextRotation_ = NaN;
+        this.nextResolution_ = Number.NaN;
+        this.nextRotation_ = Number.NaN;
         const callback = series[0].callback;
         if (callback) {
           animationCallback(callback, true);
@@ -1348,7 +1348,7 @@ class View extends BaseObject {
         ),
       // An animation of the center alone ends at the current resolution.
       nextResolution:
-        this.nextCenter_ && isNaN(this.nextResolution_)
+        this.nextCenter_ && Number.isNaN(Number(this.nextResolution_))
           ? /** @type {number} */ (resolution)
           : this.nextResolution_,
       nextRotation: this.nextRotation_,
@@ -1552,7 +1552,7 @@ class View extends BaseObject {
       size[0] - padding[1] - padding[3],
       size[1] - padding[0] - padding[2],
     ]);
-    resolution = isNaN(resolution)
+    resolution = Number.isNaN(Number(resolution))
       ? minResolution
       : Math.max(resolution, minResolution);
     resolution = /** @type {number} */ (
