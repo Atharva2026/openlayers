@@ -918,8 +918,8 @@ class Executor {
           }
           if (!pendingFill && !pendingStroke) {
             context.beginPath();
-            prevX = NaN;
-            prevY = NaN;
+            prevX = Number.NaN;
+            prevY = Number.NaN;
           }
           ++i;
           break;
