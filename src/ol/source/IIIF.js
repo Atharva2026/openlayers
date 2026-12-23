@@ -86,9 +86,9 @@ class IIIF extends TileImage {
       size != undefined &&
         Array.isArray(size) &&
         size.length == 2 &&
-        !isNaN(size[0]) &&
+        !Number.isNaN(Number(size[0])) &&
         size[0] > 0 &&
-        !isNaN(size[1]) &&
+        !Number.isNaN(Number(size[1])) &&
         size[1] > 0,
       'Missing or invalid `size`',
     );
