@@ -360,9 +360,9 @@ function readCoordinates(node, objectStack) {
   if (!coordinates || coordinates.length != 2) {
     return undefined;
   }
-  const x = +coordinates[0];
-  const y = +coordinates[1];
-  if (isNaN(x) || isNaN(y)) {
+  const x = Number(coordinates[0]);
+  const y = Number(coordinates[1]);
+  if (Number.isNaN(x) || Number.isNaN(y)) {
     return undefined;
   }
   return [x, y];
