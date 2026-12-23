@@ -178,7 +178,7 @@ class ReprojTile extends Tile {
       targetResolution,
     );
 
-    if (!isFinite(sourceResolution) || sourceResolution <= 0) {
+    if (!Number.isFinite(Number(sourceResolution)) || sourceResolution <= 0) {
       // invalid sourceResolution -> EMPTY
       // probably edges of the projections when no extent is defined
       this.state = TileState.EMPTY;
