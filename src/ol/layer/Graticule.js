@@ -872,7 +872,7 @@ class Graticule extends VectorLayer {
     // so replace any NaN latitudes with the min or max value closest to a pole
 
     const centerLonLat = this.toLonLatTransform_(validCenterP);
-    if (isNaN(centerLonLat[1])) {
+    if (Number.isNaN(Number(centerLonLat[1]))) {
       centerLonLat[1] =
         Math.abs(this.maxLat_) >= Math.abs(this.minLat_)
           ? this.maxLat_
@@ -1333,7 +1333,7 @@ class Graticule extends VectorLayer {
       return;
     }
     this.projectionCenterLonLat_ = toLonLat(getCenter(projection.getExtent()));
-    if (isNaN(this.projectionCenterLonLat_[1])) {
+    if (Number.isNaN(Number(this.projectionCenterLonLat_[1]))) {
       this.projectionCenterLonLat_[1] =
         Math.abs(this.maxLat_) >= Math.abs(this.minLat_)
           ? this.maxLat_
