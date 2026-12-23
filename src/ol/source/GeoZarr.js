@@ -1997,8 +1997,8 @@ function composeData(
 ) {
   const chunkCount = chunks.length;
   const addAlpha = fillValue !== null && fillValue !== undefined;
-  const isNoDataValue = isNaN(/** @type {number} */ (fillValue))
-    ? (/** @type {number} */ v) => isNaN(v)
+  const isNoDataValue = Number.isNaN(Number(fillValue))
+    ? (/** @type {number} */ v) => Number.isNaN(Number(v))
     : (/** @type {number} */ v) => v === fillValue;
   const bandCount = chunkCount + (addAlpha ? 1 : 0);
   const tileData = new Float32Array(tileColCount * tileRowCount * bandCount);
@@ -2062,7 +2062,7 @@ function composeData(
         if (inBounds && !isNoDataValue(value)) {
           hasData = true;
         }
-        if (isNaN(value)) {
+        if (Number.isNaN(value)) {
           value = 0;
         }
         tileData[bandCount * (tileRow * tileColCount + tileCol) + chunkIndex] =
