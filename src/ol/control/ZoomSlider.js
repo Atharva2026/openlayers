@@ -200,21 +200,21 @@ class ZoomSlider extends Control {
 
     const containerStyle = getComputedStyle(container);
     containerWidth -=
-      parseFloat(containerStyle['paddingRight']) +
-      parseFloat(containerStyle['paddingLeft']);
+      Number.parseFloat(containerStyle['paddingRight']) +
+      Number.parseFloat(containerStyle['paddingLeft']);
     containerHeight -=
-      parseFloat(containerStyle['paddingTop']) +
-      parseFloat(containerStyle['paddingBottom']);
+      Number.parseFloat(containerStyle['paddingTop']) +
+      Number.parseFloat(containerStyle['paddingBottom']);
     const thumb = /** @type {HTMLElement} */ (container.firstElementChild);
     const thumbStyle = getComputedStyle(thumb);
     const thumbWidth =
       thumb.offsetWidth +
-      parseFloat(thumbStyle['marginRight']) +
-      parseFloat(thumbStyle['marginLeft']);
+      Number.parseFloat(thumbStyle['marginRight']) +
+      Number.parseFloat(thumbStyle['marginLeft']);
     const thumbHeight =
       thumb.offsetHeight +
-      parseFloat(thumbStyle['marginTop']) +
-      parseFloat(thumbStyle['marginBottom']);
+      Number.parseFloat(thumbStyle['marginTop']) +
+      Number.parseFloat(thumbStyle['marginBottom']);
     this.thumbSize_ = [thumbWidth, thumbHeight];
 
     if (containerWidth > containerHeight) {
@@ -271,8 +271,8 @@ class ZoomSlider extends Control {
         return;
       }
       map.getView().beginInteraction();
-      this.startX_ = event.clientX - parseFloat(element.style.left);
-      this.startY_ = event.clientY - parseFloat(element.style.top);
+      this.startX_ = event.clientX - Number.parseFloat(element.style.left);
+      this.startY_ = event.clientY - Number.parseFloat(element.style.top);
       this.dragging_ = true;
 
       if (this.dragListenerKeys_.length === 0) {
