@@ -130,10 +130,10 @@ class VectorRenderTile extends Tile {
       this.replayState_[key] = {
         dirty: false,
         renderedRenderOrder: null,
-        renderedResolution: NaN,
-        renderedPixelRatio: NaN,
+        renderedResolution: Number.NaN,
+        renderedPixelRatio: Number.NaN,
         renderedRevision: -1,
-        renderedTileResolution: NaN,
+        renderedTileResolution: Number.NaN,
         renderedTileRevision: -1,
         renderedTileZ: -1,
       };
