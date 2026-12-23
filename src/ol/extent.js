@@ -959,7 +959,10 @@ export function wrapAndSliceX(extent, projection, multiWorld) {
   if (projection.canWrapX()) {
     const projectionExtent = projection.getExtent();
 
-    if (!isFinite(extent[0]) || !isFinite(extent[2])) {
+    if (
+      !Number.isFinite(Number(extent[0])) ||
+      !Number.isFinite(Number(extent[2]))
+    ) {
       return [[projectionExtent[0], extent[1], projectionExtent[2], extent[3]]];
     }
 
