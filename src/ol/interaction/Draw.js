@@ -398,7 +398,7 @@ class Draw extends PointerInteraction {
           (coordinates, geometry, projection) => {
             const circle = geometry
               ? /** @type {Circle} */ (geometry)
-              : new Circle([NaN, NaN]);
+              : new Circle([Number.NaN, Number.NaN]);
             const lineCoords = /** @type {LineCoordType} */ (coordinates);
             const center = fromUserCoordinate(lineCoords[0], projection);
             const squaredLength = squaredCoordinateDistance(
