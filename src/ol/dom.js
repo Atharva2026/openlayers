@@ -79,7 +79,9 @@ export function releaseCanvas(context) {
 export function outerWidth(element) {
   let width = element.offsetWidth;
   const style = getComputedStyle(element);
-  width += parseInt(style.marginLeft, 10) + parseInt(style.marginRight, 10);
+  width +=
+    Number.parseInt(style.marginLeft, 10) +
+    Number.parseInt(style.marginRight, 10);
 
   return width;
 }
@@ -94,7 +96,9 @@ export function outerWidth(element) {
 export function outerHeight(element) {
   let height = element.offsetHeight;
   const style = getComputedStyle(element);
-  height += parseInt(style.marginTop, 10) + parseInt(style.marginBottom, 10);
+  height +=
+    Number.parseInt(style.marginTop, 10) +
+    Number.parseInt(style.marginBottom, 10);
 
   return height;
 }
