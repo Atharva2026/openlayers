@@ -10,7 +10,7 @@ const source = new GeoTIFF({
   interpolate: false,
   sources: [
     {
-      nodata: NaN,
+      nodata: Number.NaN,
       url: '/data/raster/non-square-pixels.tif',
     },
   ],
