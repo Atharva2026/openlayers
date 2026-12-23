@@ -207,8 +207,8 @@ class CompositeMapRenderer extends MapRenderer {
             ),
           );
         } else {
-          const w = parseFloat(canvas.style.width) / canvas.width;
-          const h = parseFloat(canvas.style.height) / canvas.height;
+          const w = Number.parseFloat(canvas.style.width) / canvas.width;
+          const h = Number.parseFloat(canvas.style.height) / canvas.height;
           mapContext.transform(w, 0, 0, h, 0, 0);
         }
         mapContext.drawImage(canvas, 0, 0);
