@@ -4,7 +4,7 @@ import GeoTIFF from '../../../../src/ol/source/GeoTIFF.js';
 
 const source = new GeoTIFF({
   transition: 0,
-  sources: [{url: '/data/raster/elevation-f32.tif', nodata: NaN}],
+  sources: [{url: '/data/raster/elevation-f32.tif', nodata: Number.NaN}],
 });
 
 const map = new Map({
