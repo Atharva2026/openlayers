@@ -32,7 +32,7 @@ export function readBooleanString(string) {
 export function readDateTime(node) {
   const s = getAllTextContent(node, false);
   const dateTime = Date.parse(s);
-  return isNaN(dateTime) ? undefined : dateTime / 1000;
+  return Number.isNaN(Number(dateTime)) ? undefined : dateTime / 1000;
 }
 
 /**
@@ -52,7 +52,7 @@ export function readDecimalString(string) {
   // FIXME check spec
   const m = /^\s*([+\-]?\d*\.?\d+(?:e[+\-]?\d+)?)\s*$/i.exec(string);
   if (m) {
-    return parseFloat(m[1]);
+    return Number.parseFloat(m[1]);
   }
   return undefined;
 }
@@ -73,7 +73,7 @@ export function readPositiveInteger(node) {
 export function readNonNegativeIntegerString(string) {
   const m = /^\s*(\d+)\s*$/.exec(string);
   if (m) {
-    return parseInt(m[1], 10);
+    return Number.parseInt(m[1], 10);
   }
   return undefined;
 }
