@@ -1814,7 +1814,9 @@ class Map extends BaseObject {
         renderTargets: {},
       };
       if (viewState.nextCenter && viewState.nextResolution) {
-        const rotation = isNaN(/** @type {number} */ (viewState.nextRotation))
+        const rotation = Number.isNaN(
+          /** @type {number} */ (viewState.nextRotation),
+        )
           ? viewState.rotation
           : /** @type {number} */ (viewState.nextRotation);
 
@@ -1979,18 +1981,18 @@ class Map extends BaseObject {
         const computedStyle = getComputedStyle(targetElement);
         width =
           targetElement.offsetWidth -
-          parseFloat(computedStyle['borderLeftWidth']) -
-          parseFloat(computedStyle['paddingLeft']) -
-          parseFloat(computedStyle['paddingRight']) -
-          parseFloat(computedStyle['borderRightWidth']);
+          Number.parseFloat(computedStyle['borderLeftWidth']) -
+          Number.parseFloat(computedStyle['paddingLeft']) -
+          Number.parseFloat(computedStyle['paddingRight']) -
+          Number.parseFloat(computedStyle['borderRightWidth']);
         height =
           targetElement.offsetHeight -
-          parseFloat(computedStyle['borderTopWidth']) -
-          parseFloat(computedStyle['paddingTop']) -
-          parseFloat(computedStyle['paddingBottom']) -
-          parseFloat(computedStyle['borderBottomWidth']);
+          Number.parseFloat(computedStyle['borderTopWidth']) -
+          Number.parseFloat(computedStyle['paddingTop']) -
+          Number.parseFloat(computedStyle['paddingBottom']) -
+          Number.parseFloat(computedStyle['borderBottomWidth']);
       }
-      if (!isNaN(width) && !isNaN(height)) {
+      if (!Number.isNaN(Number(width)) && !Number.isNaN(Number(height))) {
         size = [Math.max(0, width), Math.max(0, height)];
         if (
           !hasArea(size) &&
