@@ -137,7 +137,7 @@ export function calculateSourceResolution(
     const compensationFactor =
       getPointResolution(sourceProj, sourceResolution, sourceCenter) /
       sourceResolution;
-    if (isFinite(compensationFactor) && compensationFactor > 0) {
+    if (Number.isFinite(Number(compensationFactor)) && compensationFactor > 0) {
       sourceResolution /= compensationFactor;
     }
   }
@@ -171,7 +171,7 @@ export function calculateSourceExtentResolution(
     targetResolution,
   );
 
-  if (!isFinite(sourceResolution) || sourceResolution <= 0) {
+  if (!Number.isFinite(Number(sourceResolution)) || sourceResolution <= 0) {
     forEachCorner(targetExtent, function (corner) {
       sourceResolution = calculateSourceResolution(
         sourceProj,
@@ -179,7 +179,7 @@ export function calculateSourceExtentResolution(
         corner,
         targetResolution,
       );
-      return isFinite(sourceResolution) && sourceResolution > 0;
+      return Number.isFinite(Number(sourceResolution)) && sourceResolution > 0;
     });
   }
 
