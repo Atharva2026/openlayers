@@ -20,7 +20,7 @@ const vector = new HeatmapLayer({
 
 vector.getSource().on('addfeature', function (event) {
   const name = event.feature.get('name');
-  const magnitude = parseFloat(name.substr(2));
+  const magnitude = Number.parseFloat(name.substr(2));
   event.feature.set('weight', magnitude - 5);
 });
 
