@@ -36,7 +36,7 @@ import {transform2D} from './flat/transform.js';
 const tmpTransform = createTransform();
 
 /** @type {import('../coordinate.js').Coordinate} */
-const tmpPoint = [NaN, NaN];
+const tmpPoint = [Number.NaN, Number.NaN];
 
 /**
  * @classdesc
@@ -152,7 +152,7 @@ class Geometry extends BaseObject {
    * @api
    */
   getClosestPoint(point, closestPoint) {
-    closestPoint = closestPoint ? closestPoint : [NaN, NaN];
+    closestPoint = closestPoint ? closestPoint : [Number.NaN, Number.NaN];
     this.closestPointXY(point[0], point[1], closestPoint, Infinity);
     return closestPoint;
   }
@@ -187,7 +187,7 @@ class Geometry extends BaseObject {
   getExtent(extent) {
     if (this.extentRevision_ != this.getRevision()) {
       const extent = this.computeExtent(this.extent_);
-      if (isNaN(extent[0]) || isNaN(extent[1])) {
+      if (Number.isNaN(Number(extent[0])) || Number.isNaN(Number(extent[1]))) {
         createOrUpdateEmpty(extent);
       }
       this.extentRevision_ = this.getRevision();
