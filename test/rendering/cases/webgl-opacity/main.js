@@ -26,7 +26,7 @@ const map = new Map({
       radius: 5,
       weight: function (feature) {
         const name = feature.get('name');
-        const magnitude = parseFloat(name.substr(2));
+        const magnitude = Number.parseFloat(name.substr(2));
         return magnitude - 5;
       },
     }),
