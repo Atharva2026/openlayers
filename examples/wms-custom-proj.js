@@ -195,8 +195,8 @@ function CHtoWGSlng(y, x) {
 // Convert DEC angle to SEX DMS
 function DECtoSEX(angle) {
   // Extract DMS
-  const deg = parseInt(angle, 10);
-  const min = parseInt((angle - deg) * 60, 10);
+  const deg = Number.parseInt(angle, 10);
+  const min = Number.parseInt((angle - deg) * 60, 10);
   const sec = ((angle - deg) * 60 - min) * 60;
 
   // Result in degrees sex (dd.mmss)
@@ -206,8 +206,8 @@ function DECtoSEX(angle) {
 // Convert Degrees angle to seconds
 function DEGtoSEC(angle) {
   // Extract DMS
-  const deg = parseInt(angle, 10);
-  let min = parseInt((angle - deg) * 100, 10);
+  const deg = Number.parseInt(angle, 10);
+  let min = Number.parseInt((angle - deg) * 100, 10);
   let sec = ((angle - deg) * 100 - min) * 100;
 
   // Avoid rounding problems with seconds=0
