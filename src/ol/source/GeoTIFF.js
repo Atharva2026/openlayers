@@ -1143,7 +1143,7 @@ class GeoTIFFSource extends DataTile {
 
           if (min === undefined) {
             if (stats && STATISTICS_MINIMUM in stats) {
-              min = parseFloat(stats[STATISTICS_MINIMUM]);
+              min = Number.parseFloat(stats[STATISTICS_MINIMUM]);
             } else {
               const sampleData =
                 /** @type {Array<Int8Array|Uint8Array|Uint16Array|Uint32Array|Int16Array|Int32Array|Float32Array|null>|null} */ (
@@ -1155,7 +1155,7 @@ class GeoTIFFSource extends DataTile {
           }
           if (max === undefined) {
             if (stats && STATISTICS_MAXIMUM in stats) {
-              max = parseFloat(stats[STATISTICS_MAXIMUM]);
+              max = Number.parseFloat(stats[STATISTICS_MAXIMUM]);
             } else {
               const sampleData =
                 /** @type {Array<Int8Array|Uint8Array|Uint16Array|Uint32Array|Int16Array|Int32Array|Float32Array|null>|null} */ (
@@ -1229,10 +1229,10 @@ class GeoTIFFSource extends DataTile {
             data[dataIndex] = value;
           } else {
             const nodata = sourceNodatas[sourceIndex][sampleIndex];
-            const nodataIsNaN = isNaN(nodata);
+            const nodataIsNaN = Number.isNaN(Number(nodata));
             if (
               (!nodataIsNaN && sourceValue !== nodata) ||
-              (nodataIsNaN && !isNaN(sourceValue))
+              (nodataIsNaN && !Number.isNaN(Number(sourceValue)))
             ) {
               transparent = false;
               data[dataIndex] = value;
