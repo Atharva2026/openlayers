@@ -18,9 +18,5 @@ export function clear(object) {
  * @return {boolean} The object is empty.
  */
 export function isEmpty(object) {
-  let property;
-  for (property in object) {
-    return false;
-  }
-  return !property;
+  return Object.keys(object ?? {}).length === 0;
 }
