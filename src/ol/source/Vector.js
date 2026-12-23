@@ -832,7 +832,7 @@ class VectorSource extends Source {
     const x = coordinate[0];
     const y = coordinate[1];
     let closestFeature = null;
-    const closestPoint = [NaN, NaN];
+    const closestPoint = [Number.NaN, Number.NaN];
     let minSquaredDistance = Infinity;
     const extent = [-Infinity, -Infinity, Infinity, Infinity];
     filter = filter ? filter : TRUE;
