@@ -175,7 +175,7 @@ export function assignClosestPoint(
     }
     return minSquaredDistance;
   }
-  tmpPoint = tmpPoint ? tmpPoint : [NaN, NaN];
+  tmpPoint = tmpPoint ? tmpPoint : [Number.NaN, Number.NaN];
   let index = offset + stride;
   while (index < end) {
     assignClosest(
@@ -266,7 +266,7 @@ export function assignClosestArrayPoint(
   minSquaredDistance,
   tmpPoint,
 ) {
-  tmpPoint = tmpPoint ? tmpPoint : [NaN, NaN];
+  tmpPoint = tmpPoint ? tmpPoint : [Number.NaN, Number.NaN];
   for (let i = 0, ii = ends.length; i < ii; ++i) {
     const end = ends[i];
     minSquaredDistance = assignClosestPoint(
@@ -314,7 +314,7 @@ export function assignClosestMultiArrayPoint(
   minSquaredDistance,
   tmpPoint,
 ) {
-  tmpPoint = tmpPoint ? tmpPoint : [NaN, NaN];
+  tmpPoint = tmpPoint ? tmpPoint : [Number.NaN, Number.NaN];
   for (let i = 0, ii = endss.length; i < ii; ++i) {
     const ends = endss[i];
     minSquaredDistance = assignClosestArrayPoint(
