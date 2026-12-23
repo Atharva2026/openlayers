@@ -59,7 +59,7 @@ export function interpolatePoint(
   for (let i = 0; i < dimension; ++i) {
     dest[i] =
       o === undefined
-        ? NaN
+        ? Number.NaN
         : t === undefined
           ? flatCoordinates[o + i]
           : lerp(flatCoordinates[o + i], flatCoordinates[o + stride + i], t);
