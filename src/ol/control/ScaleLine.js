@@ -330,7 +330,7 @@ class ScaleLine extends Control {
       const decimal = Math.pow(10, decimalCount);
       count = LEADING_DIGITS[((i % 3) + 3) % 3] * decimal;
       width = Math.round(count / pointResolution);
-      if (isNaN(width)) {
+      if (Number.isNaN(Number(width))) {
         const element = this.element;
         if (element) {
           element.style.display = 'none';
