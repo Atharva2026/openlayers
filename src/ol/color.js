@@ -18,7 +18,7 @@ import {clamp, toFixed} from './math.js';
  * comparisons only.
  * @type {Color}
  */
-export const NO_COLOR = [NaN, NaN, NaN, 0];
+export const NO_COLOR = [Number.NaN, Number.NaN, Number.NaN, 0];
 
 /**
  * @type {CanvasRenderingContext2D|OffscreenCanvasRenderingContext2D|undefined}
@@ -93,7 +93,7 @@ function parseRgba(color) {
       const step = hex.length <= 4 ? 1 : 2;
       const colorFromHex = [0, 0, 0, 255];
       for (let i = 0, ii = hex.length; i < ii; i += step) {
-        let colorComponent = parseInt(hex.substring(i, i + step), 16);
+        let colorComponent = Number.parseInt(hex.substring(i, i + step), 16);
         if (step === 1) {
           colorComponent += colorComponent << 4;
         }
@@ -278,7 +278,7 @@ export function fromString(s) {
     throwInvalidColor(s);
   }
   for (const c of color) {
-    if (isNaN(c)) {
+    if (Number.isNaN(Number(c))) {
       throwInvalidColor(s);
     }
   }
