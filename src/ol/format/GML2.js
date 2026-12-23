@@ -95,9 +95,9 @@ class GML2 extends GMLBase {
     const flatCoordinates = [];
     for (let i = 0, ii = coordsGroups.length; i < ii; i++) {
       const coords = coordsGroups[i].split(/,+/);
-      const x = parseFloat(coords[0]);
-      const y = parseFloat(coords[1]);
-      const z = coords.length === 3 ? parseFloat(coords[2]) : 0;
+      const x = Number.parseFloat(coords[0]);
+      const y = Number.parseFloat(coords[1]);
+      const z = coords.length === 3 ? Number.parseFloat(coords[2]) : 0;
       if (axisOrientation.startsWith('en')) {
         flatCoordinates.push(x, y, z);
       } else {
