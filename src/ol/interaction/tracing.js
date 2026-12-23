@@ -88,7 +88,7 @@ export function interpolateCoordinate(coordinates, index) {
  */
 const sharedUpdateInfo = {
   index: -1,
-  endIndex: NaN,
+  endIndex: Number.NaN,
   closestTargetDistance: Infinity,
 };
 
@@ -112,7 +112,7 @@ export function getTraceTargetUpdate(
   let closestTargetDistance = Infinity;
 
   let newTargetIndex = -1;
-  let newEndIndex = NaN;
+  let newEndIndex = Number.NaN;
 
   const targets = traceState.targets;
   if (!targets) {
