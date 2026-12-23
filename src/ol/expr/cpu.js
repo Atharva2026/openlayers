@@ -39,7 +39,7 @@ export function newEvaluationContext() {
   return {
     variables: {},
     properties: {},
-    resolution: NaN,
+    resolution: Number.NaN,
     featureId: null,
     geometryType: '',
   };
