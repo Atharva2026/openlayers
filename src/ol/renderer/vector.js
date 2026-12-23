@@ -43,7 +43,10 @@ const GEOMETRY_RENDERERS = {
  * @return {number} Order.
  */
 export function defaultOrder(feature1, feature2) {
-  return parseInt(getUid(feature1), 10) - parseInt(getUid(feature2), 10);
+  return (
+    Number.parseInt(getUid(feature1), 10) -
+    Number.parseInt(getUid(feature2), 10)
+  );
 }
 
 /**
