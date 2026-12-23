@@ -82,7 +82,7 @@ class CanvasVectorLayerRenderer extends CanvasLayerRenderer {
      * @private
      * @type {number}
      */
-    this.renderedResolution_ = NaN;
+    this.renderedResolution_ = Number.NaN;
 
     /**
      * @private
