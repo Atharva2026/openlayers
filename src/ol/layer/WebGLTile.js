@@ -341,7 +341,7 @@ class WebGLTileLayer extends BaseTileLayer {
      * @type {number}
      * @private
      */
-    this.renderedResolution_ = NaN;
+    this.renderedResolution_ = Number.NaN;
 
     /**
      * @type {Style}
@@ -361,7 +361,7 @@ class WebGLTileLayer extends BaseTileLayer {
      * @type {number}
      * @private
      */
-    this.styleBandCount_ = NaN;
+    this.styleBandCount_ = Number.NaN;
 
     /**
      * The nodata band index the shaders were last built for.
