@@ -381,7 +381,7 @@ class GML3 extends GMLBase {
     const flatCoordinates = [];
     let m;
     while ((m = re.exec(s))) {
-      flatCoordinates.push(parseFloat(m[1]));
+      flatCoordinates.push(Number.parseFloat(m[1]));
       s = s.substr(m[0].length);
     }
     if (s !== '') {
@@ -448,9 +448,9 @@ class GML3 extends GMLBase {
     let x, y, z;
     const flatCoordinates = [];
     for (let i = 0, ii = coords.length; i < ii; i += dim) {
-      x = parseFloat(coords[i]);
-      y = parseFloat(coords[i + 1]);
-      z = dim === 3 ? parseFloat(coords[i + 2]) : 0;
+      x = Number.parseFloat(coords[i]);
+      y = Number.parseFloat(coords[i + 1]);
+      z = dim === 3 ? Number.parseFloat(coords[i + 2]) : 0;
       if (asXYZ) {
         flatCoordinates.push(x, y, z);
       } else {
