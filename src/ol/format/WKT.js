@@ -210,7 +210,7 @@ class Lexer {
       // are allowed
       (scientificNotation && (c == '-' || c == '+'))
     );
-    return parseFloat(this.wkt.substring(index, this.index_--));
+    return Number.parseFloat(this.wkt.substring(index, this.index_--));
   }
 
   /**
@@ -555,7 +555,7 @@ class Parser {
 
       if (isEmpty) {
         if (geomType == 'POINT') {
-          coordinates = [NaN, NaN];
+          coordinates = [Number.NaN, Number.NaN];
         } else {
           coordinates = [];
         }
