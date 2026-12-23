@@ -119,7 +119,7 @@ export const getFontParameters = function (fontSpec) {
         typeof value === 'string' ? value.trim() : value;
     }
   }
-  if (isNaN(Number(style.weight)) && style.weight in fontWeights) {
+  if (Number.isNaN(Number(style.weight)) && style.weight in fontWeights) {
     style.weight = fontWeights[style.weight];
   }
   style.families = style.family
