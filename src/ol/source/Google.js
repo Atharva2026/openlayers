@@ -292,7 +292,7 @@ class Google extends TileImage {
       return url;
     };
 
-    const expiry = parseInt(sessionTokenResponse.expiry, 10) * 1000;
+    const expiry = Number.parseInt(sessionTokenResponse.expiry, 10) * 1000;
     const timeout = Math.max(expiry - Date.now() - 60 * 1000, 1);
     this.sessionRefreshId_ = setTimeout(() => this.createSession_(), timeout);
 
