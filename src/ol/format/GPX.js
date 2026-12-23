@@ -646,8 +646,8 @@ function GPX_NODE_FACTORY(value, objectStack, nodeName) {
  */
 function appendCoordinate(flatCoordinates, layoutOptions, node, values) {
   flatCoordinates.push(
-    parseFloat(node.getAttribute('lon') ?? '0'),
-    parseFloat(node.getAttribute('lat') ?? '0'),
+    Number.parseFloat(node.getAttribute('lon') ?? '0'),
+    Number.parseFloat(node.getAttribute('lat') ?? '0'),
   );
   if ('ele' in values) {
     flatCoordinates.push(/** @type {number} */ (values['ele']));
@@ -759,8 +759,8 @@ function parseBounds(node, objectStack) {
     maxlat !== null
   ) {
     values['bounds'] = [
-      [parseFloat(minlon), parseFloat(minlat)],
-      [parseFloat(maxlon), parseFloat(maxlat)],
+      [Number.parseFloat(minlon), Number.parseFloat(minlat)],
+      [Number.parseFloat(maxlon), Number.parseFloat(maxlat)],
     ];
   }
 }
