@@ -142,23 +142,23 @@ class IGC extends TextFeature {
       if (line.charAt(0) == 'B') {
         m = B_RECORD_RE.exec(line);
         if (m) {
-          const hour = parseInt(m[1], 10);
-          const minute = parseInt(m[2], 10);
-          const second = parseInt(m[3], 10);
-          let y = parseInt(m[4], 10) + parseInt(m[5], 10) / 60000;
+          const hour = Number.parseInt(m[1], 10);
+          const minute = Number.parseInt(m[2], 10);
+          const second = Number.parseInt(m[3], 10);
+          let y = Number.parseInt(m[4], 10) + Number.parseInt(m[5], 10) / 60000;
           if (this.lad_) {
             y +=
-              parseInt(line.slice(this.ladStart_, this.ladStop_), 10) /
+              Number.parseInt(line.slice(this.ladStart_, this.ladStop_), 10) /
               60000 /
               10 ** (this.ladStop_ - this.ladStart_);
           }
           if (m[6] == 'S') {
             y = -y;
           }
-          let x = parseInt(m[7], 10) + parseInt(m[8], 10) / 60000;
+          let x = Number.parseInt(m[7], 10) + Number.parseInt(m[8], 10) / 60000;
           if (this.lod_) {
             x +=
-              parseInt(line.slice(this.lodStart_, this.lodStop_), 10) /
+              Number.parseInt(line.slice(this.lodStart_, this.lodStop_), 10) /
               60000 /
               10 ** (this.lodStop_ - this.lodStart_);
           }
@@ -169,9 +169,9 @@ class IGC extends TextFeature {
           if (altitudeMode != 'none') {
             let z;
             if (altitudeMode == 'gps') {
-              z = parseInt(m[11], 10);
+              z = Number.parseInt(m[11], 10);
             } else if (altitudeMode == 'barometric') {
-              z = parseInt(m[12], 10);
+              z = Number.parseInt(m[12], 10);
             } else {
               z = 0;
             }
@@ -188,15 +188,15 @@ class IGC extends TextFeature {
       } else if (line.charAt(0) == 'H') {
         m = HFDTEDATE_RECORD_RE.exec(line);
         if (m) {
-          day = parseInt(m[1], 10);
-          month = parseInt(m[2], 10) - 1;
-          year = 2000 + parseInt(m[3], 10);
+          day = Number.parseInt(m[1], 10);
+          month = Number.parseInt(m[2], 10) - 1;
+          year = 2000 + Number.parseInt(m[3], 10);
         } else {
           m = HFDTE_RECORD_RE.exec(line);
           if (m) {
-            day = parseInt(m[1], 10);
-            month = parseInt(m[2], 10) - 1;
-            year = 2000 + parseInt(m[3], 10);
+            day = Number.parseInt(m[1], 10);
+            month = Number.parseInt(m[2], 10) - 1;
+            year = 2000 + Number.parseInt(m[3], 10);
           } else {
             m = H_RECORD_RE.exec(line);
             if (m) {
@@ -205,13 +205,17 @@ class IGC extends TextFeature {
           }
         }
       } else if (line.charAt(0) == 'I') {
-        const numberAdds = parseInt(line.slice(1, 3), 10);
+        const numberAdds = Number.parseInt(line.slice(1, 3), 10);
         for (let i = 0; i < numberAdds; i++) {
           const addCode = line.slice(7 + i * 7, 10 + i * 7);
           if (addCode === 'LAD' || addCode === 'LOD') {
             // in IGC format, columns are numbered from 1
-            const addStart = parseInt(line.slice(3 + i * 7, 5 + i * 7), 10) - 1;
-            const addStop = parseInt(line.slice(5 + i * 7, 7 + i * 7), 10);
+            const addStart =
+              Number.parseInt(line.slice(3 + i * 7, 5 + i * 7), 10) - 1;
+            const addStop = Number.parseInt(
+              line.slice(5 + i * 7, 7 + i * 7),
+              10,
+            );
             if (addCode === 'LAD') {
               this.lad_ = true;
               this.ladStart_ = addStart;
