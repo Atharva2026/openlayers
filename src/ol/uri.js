@@ -92,8 +92,8 @@ export function expandUrl(url) {
   match = /\{(\d+)-(\d+)\}/.exec(url);
   if (match) {
     // number range
-    const stop = parseInt(match[2], 10);
-    for (let i = parseInt(match[1], 10); i <= stop; i++) {
+    const stop = Number.parseInt(match[2], 10);
+    for (let i = Number.parseInt(match[1], 10); i <= stop; i++) {
       urls.push(url.replace(match[0], i.toString()));
     }
     return urls;
